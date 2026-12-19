@@ -363,7 +363,7 @@ async def list_crops():
 
 @app.get("/api/problems")
 async def list_problems():
-    """Our dataset of common crop problems (used by the photo checker)."""
+    """Reference dataset of common crop problems (the photo check itself uses an on-device model)."""
     from backend.problems import PROBLEMS
     return PROBLEMS
 

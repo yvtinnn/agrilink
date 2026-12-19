@@ -10,3 +10,6 @@ __pycache__/
 /js/
 /assets/
 /icons/
+/models/
+/vendor/
+/tests/

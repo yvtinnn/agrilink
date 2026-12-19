@@ -1,5 +1,6 @@
 
 
+# Crop database used by the API. Kept in sync with js/planner.js (24 crops).
 CROPS = [
     {
         "name": "Tomato",
@@ -82,16 +83,6 @@ CROPS = [
         ],
     },
     {
-        "name": "Sweet Potato",
-        "bestMonths": [3, 4, 10, 11],
-        "stages": [
-            {"name": "Rooting", "days": 10, "tip": "Plant vine cuttings 20 cm deep."},
-            {"name": "Vining", "days": 40, "tip": "Redirect vines back into the row."},
-            {"name": "Tuber Growth", "days": 50, "tip": "Stop watering 2 weeks before harvest."},
-            {"name": "Harvest", "days": 15, "tip": "Cure in the sun 3 days for sweeter taste."},
-        ],
-    },
-    {
         "name": "Carrot",
         "bestMonths": [9, 10, 11, 12, 1],
         "stages": [
@@ -157,6 +148,121 @@ CROPS = [
             {"name": "Vegetative", "days": 30, "tip": "Keep the soil loose; beets swell better in soft ground."},
             {"name": "Root Growth", "days": 30, "tip": "Boron shortage makes black spots inside, a pinch of borax helps."},
             {"name": "Harvest", "days": 12, "tip": "Twist the tops off when pulling, cutting makes them 'bleed'."},
+        ],
+    },
+    {
+        "name": "Sweet Potato",
+        "bestMonths": [3, 4, 10, 11],
+        "stages": [
+            {"name": "Rooting", "days": 10, "tip": "Plant vine cuttings 20 cm deep."},
+            {"name": "Vining", "days": 40, "tip": "Redirect vines back into the row."},
+            {"name": "Tuber Growth", "days": 50, "tip": "Stop watering 2 weeks before harvest."},
+            {"name": "Harvest", "days": 15, "tip": "Cure in the sun 3 days for sweeter taste."},
+        ],
+    },
+    {
+        "name": "Cassava",
+        "bestMonths": [3, 4, 5, 6, 7, 8],
+        "stages": [
+            {"name": "Establishment", "days": 30, "tip": "Plant 25 cm stem cuttings flat ridges; keep moist."},
+            {"name": "Vegetative", "days": 90, "tip": "Weed early, cassava grows slowly at first."},
+            {"name": "Root Bulking", "days": 120, "tip": "Hill soil around the stems; roots swell now."},
+            {"name": "Maturity", "days": 60, "tip": "Leaves yellowing means roots are ready. Don't leave past 12 months."},
+            {"name": "Harvest", "days": 30, "tip": "Pull carefully, cassava doesn't store in the ground forever."},
+        ],
+    },
+    {
+        "name": "Yam",
+        "bestMonths": [2, 3, 4],
+        "stages": [
+            {"name": "Sprouting", "days": 25, "tip": "Plant setts with the head up; mulch heavily."},
+            {"name": "Vining", "days": 60, "tip": "Stakes 3 m tall, yam vines climb fast."},
+            {"name": "Tuber Growth", "days": 120, "tip": "One vine per stake; too many tubers stay small."},
+            {"name": "Harvest", "days": 45, "tip": "Vines drying means tubers are ready. Dig gently, no bruising."},
+        ],
+    },
+    {
+        "name": "Dasheen",
+        "bestMonths": [4, 5, 6],
+        "stages": [
+            {"name": "Sprouting", "days": 20, "tip": "Plant corm heads 10 cm deep in wet soil."},
+            {"name": "Vegetative", "days": 90, "tip": "Dasheen loves water, keep the soil always moist."},
+            {"name": "Corm Growth", "days": 120, "tip": "Remove suckers so the main corm grows big."},
+            {"name": "Harvest", "days": 40, "tip": "Leaves drooping = ready. Cut leaves off before storage."},
+        ],
+    },
+    {
+        "name": "Ginger",
+        "bestMonths": [3, 4],
+        "stages": [
+            {"name": "Sprouting", "days": 30, "tip": "Plant rhizome pieces with an eye each, 5 cm deep."},
+            {"name": "Vegetative", "days": 120, "tip": "Partial shade is fine, ginger hates midday burn."},
+            {"name": "Rhizome Growth", "days": 90, "tip": "Hill soil over rhizomes peeking from the ground."},
+            {"name": "Harvest", "days": 40, "tip": "Young ginger at 8 months is mild; mature at 10 is hot."},
+        ],
+    },
+    {
+        "name": "Scallion",
+        "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "stages": [
+            {"name": "Germination", "days": 6, "tip": "Sow in drills 1 cm deep, seeds are slow starters."},
+            {"name": "Seedling", "days": 20, "tip": "Thin to 5 cm, they need air between stalks."},
+            {"name": "Clumping", "days": 40, "tip": "Mound white soil around stems for longer white bulbs."},
+            {"name": "Harvest", "days": 24, "tip": "Cut above the root, regrows for a second harvest."},
+        ],
+    },
+    {
+        "name": "Watermelon",
+        "bestMonths": [12, 1, 2, 3],
+        "stages": [
+            {"name": "Germination", "days": 5, "tip": "Plant on hills in warm soil; 3 seeds per hill."},
+            {"name": "Vining", "days": 25, "tip": "Give each hill 2 m, vines run far."},
+            {"name": "Flowering", "days": 15, "tip": "Bees do the pollinating, don't spray when they're active."},
+            {"name": "Fruiting", "days": 25, "tip": "Put straw under fruit; turn once for even colour."},
+            {"name": "Harvest", "days": 10, "tip": "Dry tendril nearest the fruit + dull skin = ripe."},
+        ],
+    },
+    {
+        "name": "Pineapple",
+        "bestMonths": [4, 5, 6, 7],
+        "stages": [
+            {"name": "Establishment", "days": 60, "tip": "Twist off a crown, dry it 3 days, then plant."},
+            {"name": "Vegetative", "days": 300, "tip": "Little weeding needed, but never let it dry out."},
+            {"name": "Fruiting", "days": 120, "tip": "A red cone in the centre means fruit is forming."},
+            {"name": "Harvest", "days": 30, "tip": "Gold skin + sweet smell at the base = pick."},
+        ],
+    },
+    {
+        "name": "Papaya",
+        "bestMonths": [3, 4, 5, 6],
+        "stages": [
+            {"name": "Germination", "days": 14, "tip": "Sow 3 seeds per hole; keep only the strongest."},
+            {"name": "Seedling", "days": 60, "tip": "Space 2.5 m apart, papayas hate crowding."},
+            {"name": "Vegetative", "days": 90, "tip": "Watch for ringspot virus, remove sick plants fast."},
+            {"name": "Flowering", "days": 30, "tip": "Only hermaphrodite females fruit well, cull males."},
+            {"name": "Fruiting", "days": 90, "tip": "Wind breaks are a must, papaya trunks snap easily."},
+            {"name": "Harvest", "days": 30, "tip": "Two yellow stripes = pick; it ripens off the tree."},
+        ],
+    },
+    {
+        "name": "Sorrel",
+        "bestMonths": [9, 10],
+        "stages": [
+            {"name": "Germination", "days": 5, "tip": "Plant in September, it's a short-day crop."},
+            {"name": "Vegetative", "days": 45, "tip": "Bushy plants mean more calyces, don't crowd."},
+            {"name": "Flowering", "days": 40, "tip": "Tiny yellow flowers appear before the red calyces."},
+            {"name": "Harvest", "days": 20, "tip": "Pick the fat red calyces every few days, they dry out fast."},
+        ],
+    },
+    {
+        "name": "Banana",
+        "bestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "stages": [
+            {"name": "Establishment", "days": 60, "tip": "Plant sword suckers 3 m apart; water the first weeks."},
+            {"name": "Pseudostem Growth", "days": 120, "tip": "Remove excess suckers, keep 3 per mat."},
+            {"name": "Bunching", "days": 60, "tip": "Bag the bunch against insects and wind scarring."},
+            {"name": "Fruit Filling", "days": 60, "tip": "Propping poles stop the bunch snapping the stem."},
+            {"name": "Harvest", "days": 30, "tip": "Fingers round and full, cut the whole bunch, hang to ripen."},
         ],
     },
 ]
