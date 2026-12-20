@@ -56,7 +56,7 @@ The scan button opens the photo check. A real plant-disease model runs **on the 
 | Pumpkin | `squash` | **Powdery mildew only** |
 | Cucumber | `squash` | **Powdery mildew only** (same squash class as pumpkin; the model was not trained on cucumber leaves, so it may say it does not recognise the photo) |
 | Watermelon | `squash` | **Powdery mildew only** (same squash class as pumpkin; may say it does not recognise the photo) |
-| Cassava | `cassava` | Leaf: bacterial blight, brown spot, green mite, mosaic and healthy |
+| Cassava | `cassava` | Leaf: bacterial blight, brown spot, green mite, mosaic and healthy. **Weak spot:** on public field photos from a different cassava dataset the model abstained on all 6 test photos |
 | Banana | `banana` | Leaf and whole-plant conditions, including sigatoka, cordana, moko and Panama wilt |
 
 That is 9 of the planner's 24 crops. Other crops are marked **"Not covered yet"** in the photo screen. The app says so plainly instead of guessing from leaf colour. The model's remaining 19 crops (apple, blueberry, brinjal, cashew, cherry, citrus, coconut, cotton, grape, groundnut, mango, peach, potato, raspberry, rice, soybean, sugarcane, strawberry, wheat) are not in the planner yet.
@@ -69,9 +69,13 @@ The model's own held-out test set reports 94.59% top-1 accuracy over 13,882 labe
 python -m http.server 8080
 ```
 
-Open `http://localhost:8080/tests/photo-model-test.html`. It runs the same browser code as the app on 12 public photos and prints a pass/abstain/wrong table. See [`tests/README.md`](tests/README.md) for the measured result, photo sources and how to add your own local crop photos.
+Open `http://localhost:8080/tests/photo-model-test.html`. It runs the same browser code as the app on 24 public photos and prints a pass/abstain/wrong table. See [`tests/README.md`](tests/README.md) for the measured result, photo sources and how to add your own local crop photos.
 
-The short version of our smoke test: **11 of 12 photos matched exactly, 0 wrong, and 1 was honestly rejected as "unknown"** (a squash powdery-mildew lab photo). A small test like this is not an accuracy benchmark; it checks that the model loads and behaves sensibly in a browser.
+The short version of our smoke test: **17 of 24 photos matched exactly, 0 wrong, and 7 were honestly rejected as "not sure" or "unknown"** (1 squash powdery-mildew lab photo and all 6 cassava photos). Tomato, corn, sweet pepper, scotch bonnet and banana were all recognised correctly. Cassava is a known weak spot on public field photos: the model abstained rather than guessing, so treat cassava answers with caution. A test like this is not an accuracy benchmark; it checks that the model loads and behaves sensibly in a browser.
+
+### Why this model and not a newly trained one
+
+We checked whether we could train a better replacement for AgriLink. The current model is already trained on 22 public datasets (about 13,882 held-out test photos, 94.59% top-1 from the model author), and the open alternatives on Hugging Face cover only 4 to 14 crops (PlantVillage-style) and none adds any of the 15 planner crops the app cannot check yet. Training a stronger replacement would need those 22 datasets again (Kaggle downloads, tens of GB) plus a GPU training pipeline and the author's training code, which is not published (only the ONNX file is). Swapping in a narrower model would make the app worse, so we kept Sarox Plangton 2.0 and tested it on more public photos instead. The honest path to a better model is more labelled Caribbean field photos for the crops the app covers, especially cassava.
 
 ## API
 
