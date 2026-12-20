@@ -2,7 +2,7 @@
 
 A planting almanac for Caribbean farmers. AgriLink helps you decide **what to plant now**, builds a dated roadmap from planting to harvest, lets you **check a sick plant from a photo**, and connects you to a parish problem board and farmer chat.
 
-**Live app:** https://agrilink-caribbean.netlify.app
+**Live app:** https://timely-marshmallow-9054ac.netlify.app
 
 Built by high-school students in Jamaica. Free, no account, and works offline once installed.
 
@@ -54,10 +54,12 @@ The scan button opens the photo check. A real plant-disease model runs **on the 
 | Scotch Bonnet | `chilli` | **Fruit only**: anthracnose and healthy |
 | Corn | `maize` | Leaf: rust, gray leaf spot, blight, armyworm, grasshopper, beetle, leaf spot, streak virus and healthy |
 | Pumpkin | `squash` | **Powdery mildew only** |
+| Cucumber | `squash` | **Powdery mildew only** (same squash class as pumpkin; the model was not trained on cucumber leaves, so it may say it does not recognise the photo) |
+| Watermelon | `squash` | **Powdery mildew only** (same squash class as pumpkin; may say it does not recognise the photo) |
 | Cassava | `cassava` | Leaf: bacterial blight, brown spot, green mite, mosaic and healthy |
 | Banana | `banana` | Leaf and whole-plant conditions, including sigatoka, cordana, moko and Panama wilt |
 
-Other crops in the planner are marked **"Not covered yet"** in the photo screen. The app says so plainly instead of guessing from leaf colour.
+That is 9 of the planner's 24 crops. Other crops are marked **"Not covered yet"** in the photo screen. The app says so plainly instead of guessing from leaf colour. The model's remaining 19 crops (apple, blueberry, brinjal, cashew, cherry, citrus, coconut, cotton, grape, groundnut, mango, peach, potato, raspberry, rice, soybean, sugarcane, strawberry, wheat) are not in the planner yet.
 
 The model's own held-out test set reports 94.59% top-1 accuracy over 13,882 labelled photos (10,787 field photos, 3,095 lab photos). That is the model author's result, not a guarantee for every phone photo.
 
